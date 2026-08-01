@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamilia Malih — Business &amp; Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1420;
+    --surface:#161D2B;
+    --surface-2:#1D2536;
+    --line:#2B3448;
+    --paper:#ECE8DE;
+    --paper-dim:#A7ADBE;
+    --amber:#E7A33D;
+    --teal:#5CB8AA;
+    --rose:#C97064;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:44px 44px;
+    background-position:-1px -1px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:64px 0 40px; border-bottom:1px solid var(--line);}
+  .hero-top{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px; margin-bottom:52px;}
+  .brand{font-family:'IBM Plex Mono', monospace; font-size:0.85rem; letter-spacing:0.06em; color:var(--paper-dim);}
+  nav a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    margin-left:22px;
+    text-decoration:none;
+    color:var(--paper-dim);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .2s, border-color .2s;
+  }
+  nav a:hover{color:var(--amber); border-color:var(--amber);}
+  .hero h1{
+    font-size:clamp(2.4rem, 5.4vw, 4.4rem);
+    line-height:1.04;
+    max-width:820px;
+    color:var(--paper);
+  }
+  .hero h1 em{font-style:italic; color:var(--amber);}
+  .hero-sub{
+    max-width:560px;
+    color:var(--paper-dim);
+    font-size:1.05rem;
+    margin-top:22px;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.03em;
+    padding:12px 20px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn-solid{background:var(--amber); color:var(--ink); font-weight:500;}
+  .btn-solid:hover{transform:translateY(-2px);}
+  .btn-line{border:1px solid var(--line); color:var(--paper);}
+  .btn-line:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* ---------- READOUT STRIP (signature element) ---------- */
+  .readout{
+    margin-top:56px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+  }
+  .readout-cell{
+    padding:20px 22px;
+    border-right:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .readout-cell:last-child{border-right:none;}
+  .readout-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.66rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+  }
+  .readout-value{
+    font-family:'Fraunces', serif;
+    font-size:2rem;
+    color:var(--paper);
+    margin-top:6px;
+  }
+  .readout-value span{color:var(--teal);}
+  .spark{position:absolute; right:14px; bottom:12px; display:flex; align-items:flex-end; gap:3px; height:26px;}
+  .spark i{
+    display:block; width:4px; background:var(--amber); opacity:0.55;
+    animation:rise 1.4s ease-out both;
+  }
+  @keyframes rise{ from{transform:scaleY(0); transform-origin:bottom;} to{transform:scaleY(1); transform-origin:bottom;} }
+
+  @media (max-width:720px){
+    .readout{grid-template-columns:repeat(2,1fr);}
+    .readout-cell:nth-child(2){border-right:none;}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:76px 0; border-bottom:1px solid var(--line);}
+  section h2{font-size:1.9rem; margin-bottom:8px;}
+  .section-intro{color:var(--paper-dim); max-width:620px; margin-bottom:44px;}
+
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px;}
+  .about-grid p{margin-bottom:16px; color:#D7D3C7;}
+  .about-side{
+    border-left:2px solid var(--amber);
+    padding-left:20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color:var(--paper-dim);
+  }
+  .about-side div{margin-bottom:14px;}
+  .about-side b{color:var(--paper); display:block; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:3px;}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr;}}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .project{
+    background:var(--surface);
+    padding:32px 30px;
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:26px;
+    transition:background .2s ease;
+  }
+  .project:hover{background:var(--surface-2);}
+  .project-idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--amber);
+    letter-spacing:0.08em;
+    padding-top:4px;
+  }
+  .project h3{font-size:1.28rem; color:var(--paper); margin-bottom:8px;}
+  .project p{color:#CFCBC0; font-size:0.95rem; max-width:640px; margin-bottom:14px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.03em;
+    border:1px solid var(--line);
+    color:var(--paper-dim);
+    padding:4px 9px;
+    border-radius:2px;
+  }
+  .kpi{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--teal);
+  }
+  @media (max-width:640px){.project{grid-template-columns:1fr;}}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  .skill-cat{border:1px solid var(--line); padding:22px 20px; background:var(--surface);}
+  .skill-cat h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--rose);
+    margin-bottom:14px;
+  }
+  .skill-cat ul{list-style:none;}
+  .skill-cat li{
+    font-size:0.9rem;
+    color:#D7D3C7;
+    padding:6px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .skill-cat li:last-child{border-bottom:none;}
+  @media (max-width:820px){.skills-grid{grid-template-columns:1fr;}}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{display:grid; grid-template-columns:160px 1fr; gap:24px; padding:20px 0; border-top:1px solid var(--line);}
+  .edu-item:first-of-type{border-top:none;}
+  .edu-date{font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--paper-dim);}
+  .edu-item h3{font-size:1.1rem; margin-bottom:4px; color:var(--paper);}
+  .edu-item p{color:var(--paper-dim); font-size:0.9rem;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{padding:70px 0 50px;}
+  footer h2{margin-bottom:14px;}
+  footer p{color:var(--paper-dim); max-width:480px; margin-bottom:30px;}
+  .contact-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .contact-note{
+    margin-top:34px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--paper-dim);
+    border-left:2px solid var(--rose);
+    padding-left:14px;
+  }
+  .bottom-line{
+    margin-top:56px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--paper-dim);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand">KAMILIA MALIH — DASHBOARD PERSONNEL</div>
+      <nav>
+        <a href="#about">Profil</a>
+        <a href="#projects">Projets</a>
+        <a href="#skills">Compétences</a>
+        <a href="#education">Parcours</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <p class="eyebrow">Business &amp; Data Analyst Junior — Lyon</p>
+    <h1>Je transforme des jeux de données bruts en <em>décisions claires</em>.</h1>
+    <p class="hero-sub">
+      Étudiante en MSc Manager en Data Marketing à INSEEC Lyon, je construis des tableaux de bord,
+      des modèles prédictifs et des audits qui donnent aux équipes marketing et business
+      des réponses concrètes, pas seulement des chiffres.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#projects">Voir les projets</a>
+      <a class="btn btn-line" href="#contact">Me contacter</a>
+    </div>
+
+    <div class="readout">
+      <div class="readout-cell">
+        <div class="readout-label">Cursus</div>
+        <div class="readout-value">Bac<span>+5</span></div>
+        <div class="spark"><i style="height:40%;animation-delay:.05s"></i><i style="height:70%;animation-delay:.15s"></i><i style="height:55%;animation-delay:.25s"></i><i style="height:90%;animation-delay:.35s"></i></div>
+      </div>
+      <div class="readout-cell">
+        <div class="readout-label">Projets data menés</div>
+        <div class="readout-value"><span>6</span></div>
+        <div class="spark"><i style="height:60%;animation-delay:.05s"></i><i style="height:35%;animation-delay:.15s"></i><i style="height:80%;animation-delay:.25s"></i><i style="height:50%;animation-delay:.35s"></i></div>
+      </div>
+      <div class="readout-cell">
+        <div class="readout-label">Avis analysés (mémoire)</div>
+        <div class="readout-value"><span>996</span></div>
+        <div class="spark"><i style="height:30%;animation-delay:.05s"></i><i style="height:65%;animation-delay:.15s"></i><i style="height:45%;animation-delay:.25s"></i><i style="height:85%;animation-delay:.35s"></i></div>
+      </div>
+      <div class="readout-cell">
+        <div class="readout-label">Outils maîtrisés</div>
+        <div class="readout-value"><span>10+</span></div>
+        <div class="spark"><i style="height:50%;animation-delay:.05s"></i><i style="height:75%;animation-delay:.15s"></i><i style="height:40%;animation-delay:.25s"></i><i style="height:95%;animation-delay:.35s"></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">Profil</p>
+    <h2>Une lecture business de la donnée</h2>
+    <div class="about-grid">
+      <div>
+        <p>
+          Je viens du management (Bachelor à l'ESI Business School) et j'ai choisi la donnée
+          parce qu'elle permet de trancher des débats qui, sinon, resteraient des opinions.
+          Mon mémoire de fin d'études porte sur l'hyperpersonnalisation par IA dans le streaming,
+          avec Netflix comme terrain d'étude, analysé via Sphinx iQ3 sur 996 avis Google Play.
+        </p>
+        <p>
+          Sur mes projets de groupe à l'INSEEC, j'ai occupé aussi bien des rôles de Product Owner
+          que de Propriétaire du Processus, ce qui m'a habituée à porter un sujet data de bout en
+          bout : cadrage, traitement, présentation aux parties prenantes.
+        </p>
+      </div>
+      <div class="about-side">
+        <div><b>Basée à</b>Lyon, France</div>
+        <div><b>Recherche</b>CDI / CDD — Business Analyst Junior, Data Analyst, Chargé de reporting</div>
+        <div><b>Disponibilité</b>Début octobre</div>
+        <div><b>Langues</b>Français, italien, anglais</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Projets</p>
+    <h2>Études de cas</h2>
+    <p class="section-intro">Six projets menés en formation, du nettoyage de données à la présentation devant un comité de direction fictif.</p>
+
+    <div class="projects">
+      <div class="project">
+        <div class="project-idx">CASE 01</div>
+        <div>
+          <h3>Prédiction des retards de vols aériens</h3>
+          <p>Construction d'un pipeline de machine learning sous Dataiku pour anticiper les retards, de la préparation des données jusqu'au rapport final.</p>
+          <div class="tags"><span class="tag">Dataiku</span><span class="tag">Machine Learning</span><span class="tag">Reporting</span></div>
+          <div class="kpi">→ Pipeline complet livré avec rapport de synthèse</div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-idx">CASE 02</div>
+        <div>
+          <h3>SmartEngine — prédiction du churn</h3>
+          <p>Modèle de prédiction de désabonnement en Python/scikit-learn, développé en méthode Scrum sur GitHub. J'y ai tenu le rôle de Product Owner.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Scrum</span><span class="tag">GitHub</span></div>
+          <div class="kpi">→ Rôle : Product Owner</div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-idx">CASE 03</div>
+        <div>
+          <h3>BonPetitPois — crise qualité en DMAIC</h3>
+          <p>Étude de cas Six Sigma sur une crise qualité industrielle : analyse de capabilité statistique sous Minitab et présentation type CODIR. J'y ai tenu le rôle de Propriétaire du Processus.</p>
+          <div class="tags"><span class="tag">Minitab</span><span class="tag">Six Sigma DMAIC</span><span class="tag">Statistiques</span></div>
+          <div class="kpi">→ Rôle : Propriétaire du Processus</div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-idx">CASE 04</div>
+        <div>
+          <h3>ODU — tourisme en train en Auvergne-Rhône-Alpes avec la SNCF</h3>
+          <p>Cartographie sous Kepler.gl reliant les gares TER aux équipements sportifs de plein air de la région, pour objectiver des zones d'opportunité touristique en partenariat avec la SNCF.</p>
+          <div class="tags"><span class="tag">Kepler.gl</span><span class="tag">Data Visualisation</span><span class="tag">SIG</span></div>
+          <div class="kpi">→ Carte interactive région AURA</div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-idx">CASE 05</div>
+        <div>
+          <h3>Von Dutch — audit de tagging GA4</h3>
+          <p>Audit complet du plan de tagging Google Tag Manager : 16 tags passés en revue, 4 événements manquants identifiés, vérification de la conformité RGPD.</p>
+          <div class="tags"><span class="tag">GA4</span><span class="tag">Google Tag Manager</span><span class="tag">RGPD</span></div>
+          <div class="kpi">→ 16 tags audités · 4 événements manquants détectés</div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-idx">CASE 06</div>
+        <div>
+          <h3>Mémoire — hyperpersonnalisation IA dans le streaming</h3>
+          <p>Étude de l'hyperpersonnalisation par intelligence artificielle sur les plateformes de streaming, avec Netflix comme cas d'étude, analysée via Sphinx iQ3 sur 996 avis Google Play.</p>
+          <div class="tags"><span class="tag">Sphinx iQ3</span><span class="tag">Analyse de contenu</span><span class="tag">IA</span></div>
+          <div class="kpi">→ 996 avis analysés · soutenance août 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Compétences</p>
+    <h2>La boîte à outils</h2>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>BI &amp; Visualisation</h4>
+        <ul>
+          <li>Power BI</li>
+          <li>Kepler.gl</li>
+          <li>Canva</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Data &amp; Analyse</h4>
+        <ul>
+          <li>Dataiku</li>
+          <li>Python (pandas)</li>
+          <li>SQL</li>
+          <li>Alteryx Designer (certifiée)</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Qualité &amp; Méthode</h4>
+        <ul>
+          <li>Minitab</li>
+          <li>Six Sigma DMAIC</li>
+          <li>Scrum / Agile</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Marketing &amp; Web</h4>
+        <ul>
+          <li>Google Analytics</li>
+          <li>Google Ads</li>
+          <li>Google Tag Manager</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Production</h4>
+        <ul>
+          <li>Adobe</li>
+          <li>Pack Office</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Certifications</h4>
+        <ul>
+          <li>Alteryx Designer</li>
+          <li>Plusieurs certifications DataCamp</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow">Parcours</p>
+    <h2>Formation</h2>
+
+    <div class="edu-item">
+      <div class="edu-date">2024 — 2026</div>
+      <div>
+        <h3>MSc Manager en Data Marketing</h3>
+        <p>INSEEC Lyon · Bac+5 · soutenance de mémoire en août 2026</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-date">Avant 2024</div>
+      <div>
+        <h3>Bachelor Management</h3>
+        <p>ESI Business School</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Discutons de votre besoin en data</h2>
+    <p>Disponible à partir de début octobre pour un poste de Business Analyst Junior, Data Analyst ou Chargé de reporting sur la région lyonnaise.</p>
+    <div class="contact-row">
+      <a class="btn btn-solid" href="mailto:kamilia.malih1@gmail.com">Écrire un email</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/kamilia-m-721588222" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="bottom-line">
+      <span>Kamilia Malih — Lyon, France</span>
+      <span>Portfolio mis à jour · 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
